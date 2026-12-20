@@ -8,7 +8,8 @@ GitHub Pages로 배포하는 정적 사이트입니다. 서버나 빌드 과정�
 index.html      메인 페이지 (한 페이지 구성)
 css/style.css   스타일 (색상은 맨 위 :root 값)
 js/main.js      조례·동별 성과 데이터와 필터, 차트
-img/            사진, 로고, 서명
+img/            사진, 로고, 서명 (img/news/ 는 1분 뉴스 표지)
+video/          1분 종로뉴스 영상
 404.html        없는 주소 안내
 CNAME           연결할 도메인 (김하영.com의 punycode 표기)
 .nojekyll       Jekyll 처리를 끄는 빈 파일
@@ -20,6 +21,18 @@ CNAME           연결할 도메인 (김하영.com의 punycode 표기)
 - 조례·동별 성과 목록 수정: `js/main.js` 맨 위의 `LAWS` 등 데이터 배열을 고칩니다.
 - 사진 교체: `img/`의 같은 이름 파일을 덮어씁니다.
 - 수정 후 GitHub에 올리면(commit/push) 1~2분 안에 사이트에 반영됩니다.
+
+## 1분 종로뉴스 새 회차 올리기
+
+1. 영상을 `video/news-02.mp4`처럼 회차 번호로 넣습니다. (GitHub 한 파일 100MB 제한, 1분 세로 영상은 보통 10~20MB)
+2. 표지 사진을 `img/news/news-02.jpg`로 넣습니다. 없으면 `poster` 줄을 지워도 됩니다.
+3. `js/main.js` 맨 위 `NEWS` 배열의 **맨 위**에 한 덩어리를 추가합니다. 맨 위 회차가 처음 화면에 나옵니다.
+
+```js
+ {ep:2, date:"2027-01-03", title:"제목",
+  video:"video/news-02.mp4", poster:"img/news/news-02.jpg",
+  summary:"한두 문장 요약", points:["핵심 1","핵심 2"], source:"출처"},
+```
 
 ## 게시 전 확인할 것
 

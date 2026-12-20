@@ -1,3 +1,12 @@
+/* 1분 종로뉴스: 새 회차는 이 배열 맨 위에 추가합니다. (영상은 video/, 표지는 img/news/) */
+var NEWS=[
+ {ep:1, date:"2026-12-20", title:"보령약국골목상인회 574명 정책 건의문",
+  video:"video/news-01.mp4", poster:"img/news/news-01.jpg",
+  summary:"종로의 골목상권을 살릴 정책 건의문을 상인 574명이 함께 냈습니다. 핵심은 두 가지입니다.",
+  points:["광장시장 북2문 횡단보도 신설: 보령약국 앞과 끊어진 보행 동선 연결","옛 정신여고 부지 활용: 서울시 매입 후 역사박물관과 청년 K-패션 창업 거점 조성"],
+  source:"진정인 574명 (종로일보 2026.12.19)"}
+];
+
 var LAWS=[
  ["2022-09-30","국가보훈대상자 예우 및 지원 조례 일부개정","복지·돌봄","ok",""],
  ["2022-09-30","도시계획 조례 일부개정","도시·환경","mod",""],
@@ -158,3 +167,25 @@ document.getElementById("dtabs").addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b)return; cur=b.getAttribute("data-d"); renderDong();
 });
 renderDong();
+
+/* 1분 뉴스 */
+(function(){
+  if(!NEWS.length)return;
+  var vid=document.getElementById("nvid"), now=document.getElementById("nnow"), list=document.getElementById("nlist");
+  function fmt(d){var p=d.split("-");return p[0]+". "+(+p[1])+". "+(+p[2])+"."}
+  function show(i,play){
+    var n=NEWS[i];
+    vid.poster=n.poster; vid.src=n.video;
+    vid.setAttribute("aria-label","1분 종로뉴스 "+n.ep+"회: "+n.title);
+    now.innerHTML='<span class="ep">EP.'+n.ep+' · '+fmt(n.date)+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(n.summary)+'</p>'+
+      (n.points&&n.points.length?'<ul>'+n.points.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>':'')+
+      (n.source?'<p class="src">출처: '+esc(n.source)+'</p>':'');
+    [].forEach.call(list.querySelectorAll("button"),function(b){b.setAttribute("aria-current",String(+b.dataset.i===i))});
+    if(play)vid.play().catch(function(){});
+  }
+  list.innerHTML=NEWS.map(function(n,i){
+    return '<li><button type="button" data-i="'+i+'"><span class="n">EP.'+n.ep+'</span><span>'+esc(n.title)+'</span><span class="d">'+fmt(n.date)+'</span></button></li>';
+  }).join("");
+  list.addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(+b.dataset.i,true)});
+  show(0,false);
+})();
